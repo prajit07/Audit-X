@@ -1,0 +1,46 @@
+services:
+  grc-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: grc-server
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - grc-data:/app/evidence_store
+      - grc-ledger:/app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - grc-internal
+
+  grc-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: grc-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - GRC_SERVER_URL=http://grc-server:8000
+    depends_on:
+      grc-server:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - grc-internal
+
+volumes:
+  grc-data:
+  grc-ledger:
+
+networks:
+  grc-internal:
+    driver: bridge

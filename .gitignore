@@ -1,0 +1,57 @@
+# --- Secrets & keys ---
+# CRITICAL: never commit private keys. The leaked key must be rotated;
+# see SECURITY.md for the rotation procedure.
+*.pem
+!agent_public_key.example.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+
+# --- Runtime data ---
+# Ledger SQLite databases (regenerated on every server start in dev)
+ledger_node_*.db
+ledger_node_*.db-journal
+ledger_node_*.db-wal
+ledger_node_*.db-shm
+
+# Evidence stores (contain operational telemetry)
+evidence_store/
+agent_evidence_backups/
+
+# --- Python ---
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+.tox/
+
+# --- IDEs / editors ---
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS ---
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# --- Docker / build ---
+*.log
