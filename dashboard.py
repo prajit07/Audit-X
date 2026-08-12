@@ -15,7 +15,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-SERVER_URL = os.environ.get("GRC_SERVER_URL", "http://localhost:8000")
+SERVER_URL = os.environ.get("GRC_SERVER_URL", "http://localhost:8000").strip().rstrip("/")
 
 # Custom CSS for premium dark-theme & glassmorphism
 st.markdown(

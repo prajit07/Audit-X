@@ -32,12 +32,12 @@ start "AuditChain Server (:8000)" cmd /k "call .venv\Scripts\activate.bat && pyt
 timeout /t 3 /nobreak >nul
 
 echo [+] Starting Dashboard in new window...
-start "AuditChain Dashboard (:8501)" cmd /k "call .venv\Scripts\activate.bat && set GRC_SERVER_URL=http://localhost:%SRVPORT% && streamlit run dashboard.py --server.port %DASHPORT% --server.address %HOST%"
+start "AuditChain Dashboard (:8501)" cmd /k "call .venv\Scripts\activate.bat && set "GRC_SERVER_URL=http://localhost:%SRVPORT%" && streamlit run dashboard.py --server.port %DASHPORT% --server.address %HOST%"
 
 timeout /t 2 /nobreak >nul
 
 echo [+] Starting Edge Agent in new window...
-start "AuditChain Edge Agent" cmd /k "call .venv\Scripts\activate.bat && set GRC_SERVER_URL=http://localhost:%SRVPORT% && set GRC_AGENT_ID=Agent_01 && python agent.py"
+start "AuditChain Edge Agent" cmd /k "call .venv\Scripts\activate.bat && set "GRC_SERVER_URL=http://localhost:%SRVPORT%" && set "GRC_AGENT_ID=Agent_01" && python agent.py"
 
 echo.
 echo   ==================================================

@@ -23,11 +23,11 @@ from cryptography.hazmat.primitives.asymmetric import padding, rsa
 # ---------------------------------------------------------------------------
 # Configuration (all from env vars with sensible defaults)
 # ---------------------------------------------------------------------------
-SERVER_URL = os.environ.get("GRC_SERVER_URL", "http://localhost:8000")
-AGENT_ID = os.environ.get("GRC_AGENT_ID", "Agent_01")
-PRIVATE_KEY_FILE = os.environ.get("GRC_PRIVATE_KEY_FILE", "agent_private_key.pem")
-PUBLIC_KEY_FILE = os.environ.get("GRC_PUBLIC_KEY_FILE", "agent_public_key.pem")
-EVIDENCE_BACKUP_DIR = os.environ.get("GRC_EVIDENCE_BACKUP_DIR", "agent_evidence_backups")
+SERVER_URL = os.environ.get("GRC_SERVER_URL", "http://localhost:8000").strip().rstrip("/")
+AGENT_ID = os.environ.get("GRC_AGENT_ID", "Agent_01").strip()
+PRIVATE_KEY_FILE = os.environ.get("GRC_PRIVATE_KEY_FILE", "agent_private_key.pem").strip()
+PUBLIC_KEY_FILE = os.environ.get("GRC_PUBLIC_KEY_FILE", "agent_public_key.pem").strip()
+EVIDENCE_BACKUP_DIR = os.environ.get("GRC_EVIDENCE_BACKUP_DIR", "agent_evidence_backups").strip()
 COLLECTION_INTERVAL = int(os.environ.get("GRC_COLLECTION_INTERVAL", "30"))
 
 # Canonical JSON separators — MUST match server's app.crypto.CANONICAL_SEPARATORS.
