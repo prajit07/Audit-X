@@ -17,7 +17,7 @@ if not exist .venv\Scripts\python.exe (
 )
 
 call .venv\Scripts\activate.bat
-python -m pip install -q -r requirements.txt
+python -m pip install -r requirements.txt
 if errorlevel 1 goto :err
 
 if not exist logs mkdir logs
@@ -26,26 +26,28 @@ set SRVPORT=8000
 set DASHPORT=8501
 set HOST=127.0.0.1
 
-start "audit-server" /B cmd /c "python server.py > logs\server.log 2>&1"
-echo [+] server    pid running  http://localhost:%SRVPORT%
+echo [+] Starting Server in new window...
+start "AuditChain Server (:8000)" cmd /k "call .venv\Scripts\activate.bat && python server.py"
+
+timeout /t 3 /nobreak >nul
+
+echo [+] Starting Dashboard in new window...
+start "AuditChain Dashboard (:8501)" cmd /k "call .venv\Scripts\activate.bat && set GRC_SERVER_URL=http://localhost:%SRVPORT% && streamlit run dashboard.py --server.port %DASHPORT% --server.address %HOST%"
 
 timeout /t 2 /nobreak >nul
 
-start "audit-dashboard" /B cmd /c "set GRC_SERVER_URL=http://localhost:%SRVPORT%^& streamlit run dashboard.py --server.port %DASHPORT% --server.address %HOST% > logs\dashboard.log 2>&1"
-echo [+] dashboard pid running  http://localhost:%DASHPORT%
-
-start "audit-agent" /B cmd /c "set GRC_SERVER_URL=http://localhost:%SRVPORT%^& set GRC_AGENT_ID=Agent_01^& python agent.py > logs\agent.log 2>&1"
-echo [+] agent     pid running
+echo [+] Starting Edge Agent in new window...
+start "AuditChain Edge Agent" cmd /k "call .venv\Scripts\activate.bat && set GRC_SERVER_URL=http://localhost:%SRVPORT% && set GRC_AGENT_ID=Agent_01 && python agent.py"
 
 echo.
-echo   Logs:
-echo     type logs\server.log
-echo     type logs\dashboard.log
-echo     type logs\agent.log
+echo   ==================================================
+echo   [+] AuditChain Guard is up and running!
+echo   ==================================================
+echo   - Server API:  http://localhost:%SRVPORT%
+echo   - Dashboard:   http://localhost:%DASHPORT%
 echo.
-echo   Open http://localhost:%DASHPORT% in your browser.
-echo.
-echo   Close all CMD windows from this script to stop.
+echo   Separate window popped up for Server, Dashboard, and Agent.
+echo   Close those windows when you want to stop the app.
 goto :eof
 
 :err
