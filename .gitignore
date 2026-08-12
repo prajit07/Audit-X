@@ -26,6 +26,7 @@ agent_evidence_backups/
 venv/
 ENV/
 __pycache__/
+*.joblib
 *.py[cod]
 *$py.class
 *.so
